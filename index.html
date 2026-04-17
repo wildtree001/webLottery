@@ -133,6 +133,117 @@
             margin: 4px;
             color: #fff;
         }
+
+        .round-section {
+            border: 2px solid #999;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f9f9f9;
+        }
+
+        .round-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .round-title {
+            font-weight: bold;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .round-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .round-actions button {
+            padding: 3px 10px;
+            cursor: pointer;
+        }
+
+        .round-content {
+            display: none;
+        }
+
+        .round-content.expanded {
+            display: block;
+        }
+
+        .round-toggle {
+            cursor: pointer;
+            padding: 2px 8px;
+            background: #e0e0e0;
+            border: 1px solid #999;
+            margin-right: 10px;
+        }
+
+        .round-name-input {
+            width: 200px !important;
+            margin-right: 10px;
+        }
+
+        .add-round-btn {
+            margin: 10px 0;
+            padding: 8px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .add-round-btn:hover {
+            background: #45a049;
+        }
+
+        .delete-round-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 3px;
+        }
+
+        .delete-round-btn:hover {
+            background: #d32f2f;
+        }
+
+        .move-round-btn {
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 3px;
+        }
+
+        .move-round-btn:hover {
+            background: #1976D2;
+        }
+
+        #round_info {
+            line-height: 32px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #00f;
+        }
+
+        .round-result-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 2px solid #666;
+            background: #fafafa;
+        }
+
+        .round-result-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #c00;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #c00;
+        }
     </style>
 </head>
 
@@ -141,7 +252,7 @@
         <div id="wrapper" class="mh">
             <h2 style="text-align: center">在线抽奖</h2>
             <div class="h20"></div>
-            <div class="content" style="text-align: center;">一个简单的在线抽奖系统, 可用于公司年会抽奖, 电视台抽奖等，可以自己设定抽奖名单、抽奖人数、每次出奖人数，有防止重复得奖的功能。</div>
+            <div class="content" style="text-align: center;">一个简单的在线抽奖系统, 可用于公司年会抽奖, 电视台抽奖等，可以自己设定抽奖名单、抽奖人数、每次出奖人数，有防止重复得奖的功能。支持多轮抽奖。</div>
 
             <script type="text/javascript">
                 var game;
@@ -155,7 +266,6 @@
                     save_setting();
                 });
 
-                // 绑定回车键盘操作
                 $(document).keypress(function(e) {
                     switch (e.which) {
                         case 13:
@@ -182,6 +292,7 @@
                         <h1 id="event_title"><span>抽奖活动</span></h1>
 
                         <div id="rotate_div" style="display: block;">
+                            <div><span id="round_info" style="display: none;">第1轮</span></div>
                             <div><span id="current_step" style="display: none;">一等奖(1个)</span></div>
 
                             <div id="rolling_board" style="display: none;"><span style="color: #f33">员工L</span></div>
@@ -189,50 +300,10 @@
                             <div id="print_box" style="display: block;">请按回车开始</div>
                         </div>
                     </div>
-                    <!-- /#tabs-1 -->
 
                     <div id="tabs-2" style="background: #fff;" class="ui-tabs-panel ui-widget-content ui-corner-bottom ui-tabs-hide">
                         <label>活动标题</label>
                         <div><input type="text" name="title" value="抽奖活动"></div>
-
-                        <label>奖项设置</label>
-                        <div>每行一个奖项, 格式为竖线分隔的: 奖项名|数量|每次抽几个|奖品</div>
-                        <textarea name="prizes" rows="6" cols="84">
-三等奖|4|2|美女1名/每人
-二等奖|2|2|100万美金/每人
-一等奖|1|1|10本世界名著/每人
-                        </textarea>
-
-                        <label>候选人列表</label>
-                        <div>每行一人, 或半角逗号分隔</div>
-                        <textarea name="candidates" rows="6" cols="84">
-员工A
-员工B
-员工C
-员工D
-员工E
-员工F
-员工G
-员工H
-员工I
-员工J
-员工K
-员工L
-员工M
-员工N
-员工O
-员工P
-员工Q
-员工R
-员工S
-员工T
-员工U
-员工V
-员工W
-员工X
-员工Y
-员工Z
-                        </textarea>
 
                         <label>跳动时间间隔</label>
                         <div><input type="text" name="interval" value="50" style="width: 50px;"> ms</div>
@@ -241,16 +312,19 @@
                         <div>可以输入图片链接使用网络上的图片, 也可以把图片拷贝到当前目录, 把图片文件名填入即可.</div>
                         <div><input name="background_image" type="text" value="images/2.jpg"></div>
 
+                        <label style="margin-top: 20px;">抽奖轮次设置</label>
+                        <div>
+                            <button class="add-round-btn" onclick="add_round()">+ 添加新轮次</button>
+                        </div>
+                        <div id="rounds_container">
+                        </div>
 
                         <p><input type="button" value="保存" onclick="save_setting()"></p>
                     </div>
-                    <!-- /#tabs-2 -->
 
                     <div id="tabs-3" class="ui-tabs-panel ui-widget-content ui-corner-bottom ui-tabs-hide">
-                        <h2>一等奖</h2>员工L &nbsp;<br>
-                        <h2>二等奖</h2>员工M &nbsp;员工H &nbsp;<br>
-                        <h2>三等奖</h2>员工E &nbsp;员工A &nbsp;员工I &nbsp;员工B &nbsp;<br></div>
-                    <!-- /#tabs-3 -->
+                        <h2>暂无抽奖结果</h2>
+                    </div>
 
                     <div id="tabs-4" class="ui-tabs-panel ui-widget-content ui-corner-bottom ui-tabs-hide">
                         <h2>抽奖软件</h2>
@@ -262,23 +336,30 @@
                         <h3>配置灵活</h3>
                         <p>可配置的选项有: 活动标题, 奖项, 候选人, 摇奖时的跳转速度, 背景图片. 其中, 每一个奖项, 可以一次开完, 也可以一次只开一部分. 例如, 三等奖一共6个, 每次只开2个, 需要开3次才能开完三等奖, 增加娱乐性. 图片可以更换为带自己公司Logo的图片, 以便适应当前节日, 所以, 本抽奖程序任何节日的任何类似的抽奖节目都可使用.</p>
 
+                        <h3>多轮抽奖</h3>
+                        <p>支持设置多个抽奖轮次，每一轮可以独立设置抽奖内容（奖项和候选人）。完成一轮抽奖后自动进入下一轮，全部完成后结束抽奖。</p>
+
                         <h3>抽奖流程</h3>
                         <pre>
 等待开始
-开场(open): 奖项介绍
-奖项循环: 如果多于一个奖项, 则循环
-	奖项开场(step_open)
-	摇奖循环: 如果不是一次开完一个奖项, 则循环
-		摇奖开始(rotate_start)
-		摇奖结束(rotate_stop)
-	奖项结束(step_close): 单项中奖名单
+开场(open): 轮次和奖项介绍
+轮次循环: 如果多于一个轮次, 则循环
+    轮次开场(round_open)
+    奖项循环: 如果多于一个奖项, 则循环
+        奖项开场(step_open)
+        摇奖循环: 如果不是一次开完一个奖项, 则循环
+            摇奖开始(rotate_start)
+            摇奖结束(rotate_stop)
+        奖项结束(step_close): 单项中奖名单
+    轮次结束(round_close): 本轮中奖名单
 闭场(close)
                         </pre>
                     </div>
-                    <!-- /#tabs-4 -->
                 </div>
 
                 <script type="text/javascript">
+                    var round_counter = 1;
+
                     function in_array(item, list) {
                         for (var i = 0; i < list.length; i++) {
                             if (item == list[i]) {
@@ -288,9 +369,6 @@
                         return false;
                     }
 
-                    /**
-                     * 返回指定元素在数组中的索引, 如果没找到, 返回-1;
-                     */
                     function array_find(list, item) {
                         for (var i = 0; i < list.length; i++) {
                             if (item == list[i]) {
@@ -300,7 +378,6 @@
                         return -1;
                     }
 
-                    // 从数组中删除元素. 返回新数组.
                     function array_del(list, item) {
                         var arr = [];
                         for (var i = 0; i < list.length; i++) {
@@ -311,7 +388,6 @@
                         return arr;
                     }
 
-                    // 从数组中删除元素. 返回新数组.
                     function array_del_all(list, items) {
                         var arr = [];
                         for (var i = 0; i < list.length; i++) {
@@ -322,10 +398,6 @@
                         return arr;
                     }
 
-                    /**
-                     * 把数组当作环形的, 返回从start开始, 一共count个元素.
-                     * 如果count大于数组长度, 返回整个数组.
-                     */
                     function array_slice(list, start, count) {
                         var ret;
 
@@ -337,7 +409,6 @@
                         return ret;
                     }
 
-                    // 扰乱数组元素的顺序.
                     function array_shuffle(list) {
                         var len = list.length;
                         for (var i = 0; i < len * 5; i++) {
@@ -349,43 +420,38 @@
                         }
                     }
 
-                    /*
-                    状态/动作
-
-                    开场(open)
-                    循环{
-                    	奖项开场(step_open)
-                    	奖项抽奖(rotate_start)
-                    	奖项抽奖(rotate_stop)
-                    	奖项闭场(step_close)
+                    function clone_array(arr) {
+                        return arr.slice(0);
                     }
-                    闭场(close)
 
-                    */
                     var Game = function() {
                         var self = this;
 
+                        this.rounds = [];
+                        this.current_round = 0;
                         this.step = -1;
                         this.interval = 100;
                         this.rotate_index = 0;
                         self.action = 'open';
 
-                        this.prizes = [];
-                        this.candidates = [];
-                        this.results = [];
+                        this.current_candidates = [];
 
                         this.init = function() {
+                            this.current_round = 0;
                             this.step = 0;
                             this.stop = false;
                             this.rotate_index = 0;
                             self.action = 'open';
-                            this.results = [];
 
-                            for (var i = 0; i < self.prizes.length; i++) {
-                                var p = self.prizes[i];
-                                self.results[i] = [];
+                            for (var r = 0; r < self.rounds.length; r++) {
+                                var round = self.rounds[r];
+                                round.results = [];
+                                for (var i = 0; i < round.prizes.length; i++) {
+                                    round.results[i] = [];
+                                }
                             }
 
+                            show_round_info('');
                             show_current_step('');
                             var str = '请按回车开始';
                             str += '<br/><br/>';
@@ -396,18 +462,21 @@
                         }
 
                         this.reset = function() {
-                            this.prizes = [];
-                            this.candidates = [];
-                            this.results = [];
+                            this.rounds = [];
+                            this.current_round = 0;
+                            this.current_candidates = [];
+                        }
+
+                        this.getCurrentRound = function() {
+                            return self.rounds[self.current_round];
                         }
 
                         this.process = function() {
                             show_results();
 
-                            // 先更新状态再执行函数
                             switch (self.action) {
                                 case 'open':
-                                    self.action = 'step_open';
+                                    self.action = 'round_open';
                                     $('#rotate_div').hide();
                                     on_open();
                                     $('#rotate_div').fadeIn('slow');
@@ -416,6 +485,22 @@
                                     self.action = '';
                                     on_close();
                                     break;
+                                case 'round_open':
+                                    self.action = 'step_open';
+                                    $('#rotate_div').hide();
+                                    on_round_open();
+                                    $('#rotate_div').fadeIn('fast');
+                                    break;
+                                case 'round_close':
+                                    if (self.current_round < self.rounds.length - 1) {
+                                        self.current_round++;
+                                        self.step = 0;
+                                        self.action = 'round_open';
+                                    } else {
+                                        self.action = 'close';
+                                    }
+                                    on_round_close();
+                                    break;
                                 case 'step_open':
                                     self.action = 'rotate_start';
                                     $('#rotate_div').hide();
@@ -423,8 +508,8 @@
                                     $('#rotate_div').fadeIn('fast');
                                     break;
                                 case 'step_close':
-                                    if (self.step == self.prizes.length) {
-                                        self.action = 'close';
+                                    if (self.step == self.getCurrentRound().prizes.length) {
+                                        self.action = 'round_close';
                                     } else {
                                         self.action = 'step_open';
                                     }
@@ -445,26 +530,79 @@
                     }
 
                     function on_open() {
-                        show_current_step('活动说明');
+                        show_round_info('活动说明');
+                        show_current_step('');
 
-                        var str = '<table align="center">';
-                        str += '<tr><th>奖项</th><th>数量</th><th>奖品</th></tr>\n';
-                        for (var i = game.prizes.length - 1; i >= 0; i--) {
-                            var p = game.prizes[i];
-                            str += '<tr><td>' + p.name + '</td><td>' + p.num + '</td><td>' + p.award + '</td></tr>\n';
+                        var str = '<div style="font-size: 24px; margin-bottom: 20px;">本次抽奖共设置 <b style="color: #c00; font-size: 32px;">' + game.rounds.length + '</b> 轮</div>';
+                        str += '<table align="center">';
+                        str += '<tr><th>轮次</th><th>轮次名称</th><th>奖项数量</th><th>候选人数</th></tr>\n';
+                        for (var r = 0; r < game.rounds.length; r++) {
+                            var round = game.rounds[r];
+                            str += '<tr><td>第' + (r + 1) + '轮</td><td>' + round.name + '</td><td>' + round.prizes.length + '个奖项</td><td>' + round.candidates.length + '人</td></tr>\n';
                         }
                         str += '</table>';
+                        str += '<div style="margin-top: 20px; font-size: 18px;">请按回车开始第一轮抽奖</div>';
                         print_box(str);
                     }
 
                     function on_close() {
+                        show_round_info('');
                         show_current_step('');
 
                         $('#print_box').hide();
                         var str = '';
                         str += '<span><b style="font-size: 62px;">抽奖结束</b><span><br/>';
+                        str += '<div style="margin-top: 20px; font-size: 24px;">所有轮次抽奖已完成</div>';
                         print_box(str);
                         $('#print_box').fadeIn('slow');
+                    }
+
+                    function on_round_open() {
+                        var round = game.getCurrentRound();
+                        show_round_info('第' + (game.current_round + 1) + '轮: ' + round.name);
+                        show_current_step('');
+
+                        var str = '<div style="font-size: 32px; margin-bottom: 20px; color: #c00;">第 ' + (game.current_round + 1) + ' 轮</div>';
+                        str += '<div style="font-size: 24px; margin-bottom: 15px;">' + round.name + '</div>';
+                        str += '<table align="center" style="width: 60%;">';
+                        str += '<tr><th>奖项</th><th>数量</th><th>奖品</th></tr>\n';
+                        for (var i = round.prizes.length - 1; i >= 0; i--) {
+                            var p = round.prizes[i];
+                            str += '<tr><td>' + p.name + '</td><td>' + p.num + '</td><td>' + p.award + '</td></tr>\n';
+                        }
+                        str += '</table>';
+                        str += '<div style="margin-top: 20px; font-size: 18px;">请按回车开始本轮抽奖</div>';
+                        print_box(str);
+
+                        game.step = 0;
+                        game.current_candidates = clone_array(round.candidates);
+                    }
+
+                    function on_round_close() {
+                        var round = game.getCurrentRound();
+                        show_round_info('第' + (game.current_round + 1) + '轮: ' + round.name + ' 完成');
+                        show_current_step('');
+
+                        var str = '<div style="font-size: 28px; color: #090; margin-bottom: 20px;">第 ' + (game.current_round + 1) + ' 轮抽奖完成</div>';
+                        str += '<div style="font-size: 20px; margin-bottom: 15px;">本轮中奖名单:</div>';
+                        for (var i = round.results.length - 1; i >= 0; i--) {
+                            var p = round.prizes[i];
+                            var r = round.results[i];
+                            str += '<div style="margin: 10px 0;"><b>' + p.name + ':</b> ';
+                            for (var n = 0; n < r.length; n++) {
+                                str += r[n] + ' &nbsp;';
+                            }
+                            str += '</div>';
+                        }
+
+                        if (game.current_round < game.rounds.length - 1) {
+                            str += '<div style="margin-top: 20px; font-size: 18px; color: #c00;">请按回车进入下一轮</div>';
+                        } else {
+                            str += '<div style="margin-top: 20px; font-size: 18px; color: #090;">请按回车查看最终结果</div>';
+                        }
+
+                        print_box(str);
+                        $('#rolling_board').slideUp('normal');
                     }
 
                     function on_step_open() {
@@ -474,9 +612,10 @@
                     }
 
                     function on_step_close() {
+                        var round = game.getCurrentRound();
                         var str = '';
                         str += '<span>&nbsp;* 中奖名单 *&nbsp;';
-                        var r = game.results[game.step - 1];
+                        var r = round.results[game.step - 1];
                         for (var n = 0; n < r.length; n++) {
                             if(n % 2 == 0){
                                 str += '<br/>' + r[n];
@@ -498,8 +637,7 @@
                         game.stop = false;
                         game.rotate_index = 0;
 
-                        // 打乱顺序
-                        array_shuffle(game.candidates);
+                        array_shuffle(game.current_candidates);
 
                         rotate_run();
 
@@ -507,40 +645,37 @@
                         print_box('按回车停止');
                     }
 
-
                     function on_rotate_stop() {
-                        // 等一段随机时间再停止.
                         game.interval += parseInt(0.9 * game.interval);
                         setTimeout('game.stop=true', 230 + parseInt(230 * Math.random()));
-                        //game.stop = true;
                     }
 
-
                     function rotate_run() {
-                        var num_a = game.prizes[game.step].num_a_time;
-                        var size = game.prizes[game.step].num - game.results[game.step].length;
+                        var round = game.getCurrentRound();
+                        var num_a = round.prizes[game.step].num_a_time;
+                        var size = round.prizes[game.step].num - round.results[game.step].length;
                         if (size > num_a) {
                             size = num_a;
                         }
 
-                        var arr = array_slice(game.candidates, game.rotate_index, size);
+                        var arr = array_slice(game.current_candidates, game.rotate_index, size);
                         $('#rolling_board').html(arr.join(' '));
 
                         game.rotate_index += num_a;
-                        if (game.rotate_index >= game.candidates.length) {
-                            game.rotate_index -= game.candidates.length;
+                        if (game.rotate_index >= game.current_candidates.length) {
+                            game.rotate_index -= game.current_candidates.length;
                         }
 
                         if (game.stop) {
                             game.action = 'rotate_start';
 
-                            game.results[game.step] = game.results[game.step].concat(arr);
-                            game.candidates = array_del_all(game.candidates, arr);
+                            round.results[game.step] = round.results[game.step].concat(arr);
+                            game.current_candidates = array_del_all(game.current_candidates, arr);
 
                             show_results();
                             print_box('按回车继续');
 
-                            if (game.results[game.step].length == game.prizes[game.step].num) {
+                            if (round.results[game.step].length == round.prizes[game.step].num) {
                                 game.step++;
                                 game.action = 'step_close';
                             }
@@ -552,15 +687,28 @@
                         }
                     }
 
+                    function show_round_info(str) {
+                        if (str == undefined) {
+                            var round = game.getCurrentRound();
+                            str = '第' + (game.current_round + 1) + '轮: ' + round.name;
+                        }
+                        if (str == '') {
+                            $('#round_info').hide('fast');
+                        } else {
+                            $('#round_info').html(str);
+                            $('#round_info').show();
+                        }
+                    }
 
                     function show_current_step(str) {
                         if (str == undefined) {
-                            var found = game.results[game.step].length;
-                            var all = game.prizes[game.step].num;
-                            var num_a = game.prizes[game.step].num_a_time;
+                            var round = game.getCurrentRound();
+                            var found = round.results[game.step].length;
+                            var all = round.prizes[game.step].num;
+                            var num_a = round.prizes[game.step].num_a_time;
                             var b = (num_a + found) > all ? all : (num_a + found);
 
-                            var str = game.prizes[game.step].name + '(' + game.prizes[game.step].num + '个';
+                            var str = round.prizes[game.step].name + '(' + round.prizes[game.step].num + '个';
                             if (num_a != all) {
                                 str += ', ' + (found + 1) + '-' + b;
                             }
@@ -576,8 +724,9 @@
 
                     function print_box(str) {
                         if (str == undefined) {
+                            var round = game.getCurrentRound();
                             var str = '<span>';
-                            var r = game.results[game.step];
+                            var r = round.results[game.step];
                             for (var n = 0; n < r.length; n++) {
                                 str += r[n] + ' &nbsp;';
                             }
@@ -593,50 +742,205 @@
 
                     function show_results() {
                         var str = '';
-                        for (var i = game.results.length - 1; i >= 0; i--) {
-                            str += '<h2>' + game.prizes[i].name + '</h2>';
-                            var r = game.results[i];
-                            for (var n = 0; n < r.length; n++) {
-                                str += r[n] + ' &nbsp;';
+                        var has_result = false;
+
+                        for (var r = 0; r < game.rounds.length; r++) {
+                            var round = game.rounds[r];
+                            var round_has_result = false;
+                            var round_str = '';
+
+                            for (var i = round.results.length - 1; i >= 0; i--) {
+                                if (round.results[i].length > 0) {
+                                    round_has_result = true;
+                                    round_str += '<h3>' + round.prizes[i].name + '</h3>';
+                                    var res = round.results[i];
+                                    for (var n = 0; n < res.length; n++) {
+                                        round_str += res[n] + ' &nbsp;';
+                                    }
+                                    round_str += '<br/>';
+                                }
                             }
-                            str += '<br/>';
+
+                            if (round_has_result) {
+                                has_result = true;
+                                str += '<div class="round-result-section">';
+                                str += '<div class="round-result-title">第' + (r + 1) + '轮: ' + round.name + '</div>';
+                                str += round_str;
+                                str += '</div>';
+                            }
                         }
+
+                        if (!has_result) {
+                            str = '<h2>暂无抽奖结果</h2>';
+                        }
+
                         $('#tabs-3').html(str);
                     }
 
+                    function create_round_html(round_num, round_data) {
+                        var prizes_val = '';
+                        var candidates_val = '';
+                        var round_name = '第' + round_num + '轮抽奖';
+
+                        if (round_data) {
+                            round_name = round_data.name || round_name;
+                            if (round_data.prizes) {
+                                for (var i = 0; i < round_data.prizes.length; i++) {
+                                    var p = round_data.prizes[i];
+                                    prizes_val += p.name + '|' + p.num + '|' + p.num_a_time + '|' + p.award + '\n';
+                                }
+                            }
+                            if (round_data.candidates) {
+                                candidates_val = round_data.candidates.join('\n');
+                            }
+                        } else {
+                            prizes_val = '三等奖|4|2|奖品1/每人\n二等奖|2|2|奖品2/每人\n一等奖|1|1|奖品3/每人';
+                            candidates_val = '员工A\n员工B\n员工C\n员工D\n员工E\n员工F\n员工G\n员工H\n员工I\n员工J\n员工K\n员工L\n员工M\n员工N\n员工O\n员工P\n员工Q\n员工R\n员工S\n员工T\n员工U\n员工V\n员工W\n员工X\n员工Y\n员工Z';
+                        }
+
+                        var html = '<div class="round-section" id="round_' + round_num + '">';
+                        html += '<div class="round-header">';
+                        html += '<div>';
+                        html += '<button class="round-toggle" onclick="toggle_round(' + round_num + ')">展开</button>';
+                        html += '<input type="text" class="round-name-input" name="round_name_' + round_num + '" value="' + round_name + '" placeholder="轮次名称">';
+                        html += '</div>';
+                        html += '<div class="round-actions">';
+                        html += '<button class="move-round-btn" onclick="move_round(' + round_num + ', -1)" title="上移">↑</button>';
+                        html += '<button class="move-round-btn" onclick="move_round(' + round_num + ', 1)" title="下移">↓</button>';
+                        html += '<button class="delete-round-btn" onclick="delete_round(' + round_num + ')" title="删除">删除</button>';
+                        html += '</div>';
+                        html += '</div>';
+                        html += '<div class="round-content" id="round_content_' + round_num + '">';
+                        html += '<label>奖项设置 (第' + round_num + '轮)</label>';
+                        html += '<div>每行一个奖项, 格式为竖线分隔的: 奖项名|数量|每次抽几个|奖品</div>';
+                        html += '<textarea name="prizes_' + round_num + '" rows="6" cols="84">' + prizes_val + '</textarea>';
+                        html += '<label>候选人列表 (第' + round_num + '轮)</label>';
+                        html += '<div>每行一人, 或半角逗号分隔</div>';
+                        html += '<textarea name="candidates_' + round_num + '" rows="6" cols="84">' + candidates_val + '</textarea>';
+                        html += '</div>';
+                        html += '</div>';
+
+                        return html;
+                    }
+
+                    function add_round() {
+                        round_counter++;
+                        var html = create_round_html(round_counter);
+                        $('#rounds_container').append(html);
+                    }
+
+                    function toggle_round(round_num) {
+                        var content = $('#round_content_' + round_num);
+                        var btn = content.closest('.round-section').find('.round-toggle');
+
+                        if (content.hasClass('expanded')) {
+                            content.removeClass('expanded');
+                            btn.text('展开');
+                        } else {
+                            content.addClass('expanded');
+                            btn.text('收起');
+                        }
+                    }
+
+                    function delete_round(round_num) {
+                        var sections = $('.round-section');
+                        if (sections.length <= 1) {
+                            alert('至少需要保留一轮抽奖！');
+                            return;
+                        }
+                        $('#round_' + round_num).remove();
+                    }
+
+                    function move_round(round_num, direction) {
+                        var current = $('#round_' + round_num);
+                        if (direction < 0) {
+                            var prev = current.prev('.round-section');
+                            if (prev.length > 0) {
+                                current.insertBefore(prev);
+                            }
+                        } else {
+                            var next = current.next('.round-section');
+                            if (next.length > 0) {
+                                current.insertAfter(next);
+                            }
+                        }
+                    }
 
                     function save_setting() {
                         game.reset();
 
-                        var ps = $.trim($('textarea[name=prizes]').val()).split('\n');
-                        for (var i = 0; i < ps.length; i++) {
-                            var p = $.trim(ps[i]);
-                            if (p.length == 0) {
-                                continue;
-                            }
-                            var ex = p.split('|');
-                            var prize = {
-                                name: $.trim(ex[0]),
-                                num: parseInt($.trim(ex[1])),
-                                num_a_time: parseInt($.trim(ex[2])),
-                                award: $.trim(ex[3])
-                            };
-                            game.prizes.push(prize);
-                        }
+                        $('.round-section').each(function(index) {
+                            var round_id = $(this).attr('id').replace('round_', '');
+                            var round_name = $('input[name=round_name_' + round_id + ']').val();
+                            var prizes_text = $('textarea[name=prizes_' + round_id + ']').val();
+                            var candidates_text = $('textarea[name=candidates_' + round_id + ']').val();
 
-                        var ps = $.trim($('textarea[name=candidates]').val()).replace(/,/g, '\n').split('\n');
-                        for (var i = 0; i < ps.length; i++) {
-                            var p = $.trim(ps[i]);
-                            if (p.length == 0) {
-                                continue;
+                            var round = {
+                                name: round_name || '第' + (index + 1) + '轮抽奖',
+                                prizes: [],
+                                candidates: [],
+                                results: []
+                            };
+
+                            var ps = $.trim(prizes_text).split('\n');
+                            for (var i = 0; i < ps.length; i++) {
+                                var p = $.trim(ps[i]);
+                                if (p.length == 0) {
+                                    continue;
+                                }
+                                var ex = p.split('|');
+                                var prize = {
+                                    name: $.trim(ex[0]),
+                                    num: parseInt($.trim(ex[1])),
+                                    num_a_time: parseInt($.trim(ex[2])),
+                                    award: $.trim(ex[3])
+                                };
+                                round.prizes.push(prize);
                             }
-                            game.candidates.push(p);
+
+                            var cs = $.trim(candidates_text).replace(/,/g, '\n').split('\n');
+                            for (var i = 0; i < cs.length; i++) {
+                                var c = $.trim(cs[i]);
+                                if (c.length == 0) {
+                                    continue;
+                                }
+                                round.candidates.push(c);
+                            }
+
+                            game.rounds.push(round);
+                        });
+
+                        if (game.rounds.length == 0) {
+                            var default_round = {
+                                name: '第一轮抽奖',
+                                prizes: [],
+                                candidates: [],
+                                results: []
+                            };
+
+                            var default_prizes = [
+                                {name: '三等奖', num: 4, num_a_time: 2, award: '奖品1/每人'},
+                                {name: '二等奖', num: 2, num_a_time: 2, award: '奖品2/每人'},
+                                {name: '一等奖', num: 1, num_a_time: 1, award: '奖品3/每人'}
+                            ];
+                            default_round.prizes = default_prizes;
+
+                            var default_candidates = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function(c) {
+                                return '员工' + c;
+                            });
+                            default_round.candidates = default_candidates;
+
+                            game.rounds.push(default_round);
+
+                            var default_html = create_round_html(1, default_round);
+                            $('#rounds_container').html(default_html);
                         }
 
                         $('#event_title span').html($('input[name=title]').val());
                         $('#tabs-1').css('background', 'url(' + $('input[name=background_image]').val() + ') center center no-repeat');
 
                         game.init();
+                        show_results();
                     }
                 </script>
 
